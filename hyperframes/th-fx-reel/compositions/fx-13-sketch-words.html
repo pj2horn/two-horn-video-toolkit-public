@@ -1,0 +1,36 @@
+<!-- FX 13 · Sketch words: the background turns to ruled paper and a word is drawn in pencil strokes behind the subject, then hatched in.
+     Reuse: the two <text> words and their positions; cut-out data-media-start = host data-start. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #sw-paper { position: absolute; inset: 0; background-color: #f1eee6; background-image: repeating-linear-gradient(0deg, transparent 0 62px, rgba(40,70,110,0.16) 62px 64px); }
+    #sw-margin { position: absolute; left: 120px; top: 0; width: 3px; height: 1920px; background: rgba(255,74,28,0.45); }
+    #sw-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #sw-cut { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .sw-w { font-family: "EB Garamond", serif; font-style: italic; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="sketch" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="sw-page" class="clip" data-start="0" data-duration="1.14">
+      <div id="sw-paper"></div><i id="sw-margin"></i>
+      <svg id="sw-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs><pattern id="sw-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="14" stroke="#ff4a1c" stroke-width="5"/></pattern></defs>
+        <text id="sw-w1" class="sw-w" x="150" y="240" font-size="150" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-dasharray="1400" stroke-dashoffset="1400">the</text>
+        <text id="sw-w2" class="sw-w" x="540" y="560" text-anchor="middle" font-size="300" fill="url(#sw-hatch)" fill-opacity="0" stroke="#0b0b0b" stroke-width="4" stroke-dasharray="4200" stroke-dashoffset="4200">average</text>
+        <path id="sw-under" d="M130 610 C 330 585, 650 640, 960 598" fill="none" stroke="#dbff00" stroke-width="18" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900"/>
+      </svg>
+    </div>
+    <video id="sw-cut" class="clip" src="assets/cutout.webm" data-start="0" data-duration="1.14" data-media-start="15.96" muted playsinline data-layout-allow-occlusion></video>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#sw-paper", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.12, ease: "power2.out" }, 0);
+      tl.fromTo("#sw-margin", { scaleY: 0 }, { scaleY: 1, duration: 0.12, transformOrigin: "50% 0%" }, 0);
+      tl.fromTo("#sw-w1", { strokeDashoffset: 1400 }, { strokeDashoffset: 0, duration: 0.3, ease: "power1.inOut" }, 0.08);
+      tl.fromTo("#sw-w2", { strokeDashoffset: 4200 }, { strokeDashoffset: 0, duration: 0.62, ease: "power1.inOut" }, 0.2);
+      tl.fromTo("#sw-w2", { fillOpacity: 0 }, { fillOpacity: 1, duration: 0.2 }, 0.72);
+      tl.fromTo("#sw-under", { strokeDashoffset: 900 }, { strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }, 0.82);
+      window.__timelines["sketch"] = tl;
+    })();
+  </script>
+</template>

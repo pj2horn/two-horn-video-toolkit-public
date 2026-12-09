@@ -1,0 +1,30 @@
+<!-- FX 08 · Letter dive: a paper sheet with the word cut out of it slides over the footage (the shot plays inside the letters),
+     then the camera dives into one letter and lands on the next shot. Reuse: letters in the mask, DIVE point; time the dive to end on a cut. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #ld-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="dive" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="ld-wrap" class="clip" data-start="0" data-duration="1.4">
+      <svg id="ld-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs><mask id="ld-m" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="2320"><rect x="-200" y="-200" width="1480" height="2320" fill="#fff"/><text x="198" y="1080" text-anchor="middle" font-family="EB Garamond" font-weight="700" font-size="330" fill="#000">c</text><text x="353" y="1080" text-anchor="middle" font-family="EB Garamond" font-weight="700" font-size="330" fill="#000">o</text><text x="481" y="1080" text-anchor="middle" font-family="EB Garamond" font-weight="700" font-size="330" fill="#000">l</text><text x="608" y="1080" text-anchor="middle" font-family="EB Garamond" font-weight="700" font-size="330" fill="#000">o</text><text x="782" y="1080" text-anchor="middle" font-family="EB Garamond" font-weight="700" font-size="330" fill="#000">n</text><text x="914" y="1080" text-anchor="middle" font-family="EB Garamond" font-weight="700" font-size="330" fill="#000">.</text></mask></defs>
+        <g id="ld-g">
+          <rect x="-200" y="-200" width="1480" height="2320" fill="#f1eee6" mask="url(#ld-m)"/>
+          <text x="540" y="720" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="120" fill="#0b0b0b">with a full</text>
+          <line x1="140" y1="1150" x2="940" y2="1150" stroke="#0b0b0b" stroke-width="4"/>
+          <text x="540" y="1220" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="34" letter-spacing="6" fill="#ff4a1c">THE BOWEL REPORT · VOL.01</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var DIVE = "481 990", tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ld-g", { x: 1300 }, { x: 0, duration: 0.24, ease: "power3.out" }, 0);
+      tl.fromTo("#ld-g", { scale: 1 }, { scale: 1.06, duration: 0.62, ease: "none", svgOrigin: DIVE }, 0.24);
+      tl.to("#ld-g", { scale: 70, duration: 0.5, ease: "power3.in", svgOrigin: DIVE }, 0.86);
+      window.__timelines["dive"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,5 @@
+# System: ffmpeg, ffprobe, bc  (Mac: brew install ffmpeg)
+librosa
+faster-whisper
+numpy
+opencv-python-headless<5

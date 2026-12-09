@@ -1,0 +1,40 @@
+<!-- FX 12 · Blade slice: a blade streak cuts the frame on a diagonal, the two halves slide apart to show the stat underneath, then seal.
+     Reuse: CUT line (two points), SPLIT distance, the gap text; both videos' data-media-start = host data-start. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #bs-under { position: absolute; inset: 0; background: #ff4a1c; }
+    #bs-txt { position: absolute; left: 540px; top: 950px; width: 0; height: 0; }
+    #bs-line { position: absolute; left: 0; top: 0; white-space: nowrap; font: 400 110px/1 "Archivo Black", sans-serif; color: #0b0b0b; letter-spacing: -0.03em; }
+    #bs-line span { color: #f1eee6; }
+    .bs-half { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .bs-v { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #bs-top { clip-path: polygon(-50px -50px, 1130px -50px, 1130px 622px, -50px 1278px); }
+    #bs-bot { clip-path: polygon(-50px 1278px, 1130px 622px, 1130px 1970px, -50px 1970px); }
+    #bs-blade { position: absolute; left: -60px; top: 1245px; width: 1420px; height: 10px; background: #fff; border-radius: 5px; box-shadow: 0 0 24px 8px rgba(255,255,255,0.8), 0 0 60px 20px rgba(219,255,0,0.5); }
+  </style>
+  <div id="root" data-composition-id="blade" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="bs-under" class="clip" data-start="0" data-duration="1.52"><div id="bs-txt"><div id="bs-line">−11 <span>IQ POINTS</span></div></div></div>
+    <div class="bs-half" id="bs-top"><video id="bs-vt" class="clip bs-v" src="assets/footage.mp4" data-start="0" data-duration="1.52" data-media-start="14.43" muted playsinline data-layout-allow-occlusion></video></div>
+    <div class="bs-half" id="bs-bot"><video id="bs-vb" class="clip bs-v" src="assets/footage.mp4" data-start="0" data-duration="1.52" data-media-start="14.43" muted playsinline data-layout-allow-occlusion></video></div>
+    <div id="bs-bladew" class="clip" data-start="0" data-duration="0.5"><div id="bs-blade"></div></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var ANG = Math.atan2(-600, 1080) * 180 / Math.PI, NX = 0.486, NY = 0.874, SPLIT = 150;
+      tl.set("#bs-blade", { rotation: ANG, transformOrigin: "60px 5px" }, 0);
+      tl.fromTo("#bs-blade", { scaleX: 0 }, { scaleX: 1, duration: 0.13, ease: "power4.out", rotation: ANG, transformOrigin: "60px 5px" }, 0);
+      tl.to("#bs-blade", { opacity: 0, duration: 0.2 }, 0.2);
+      tl.fromTo("#bs-top", { x: 0, y: 0 }, { x: -NX * SPLIT, y: -NY * SPLIT, duration: 0.26, ease: "power3.out" }, 0.13);
+      tl.fromTo("#bs-bot", { x: 0, y: 0 }, { x: NX * SPLIT, y: NY * SPLIT, duration: 0.26, ease: "power3.out" }, 0.13);
+      tl.to("#bs-top", { x: -NX * SPLIT * 1.12, y: -NY * SPLIT * 1.12, duration: 0.8, ease: "none" }, 0.39);
+      tl.to("#bs-bot", { x: NX * SPLIT * 1.12, y: NY * SPLIT * 1.12, duration: 0.8, ease: "none" }, 0.39);
+      tl.to(["#bs-top", "#bs-bot"], { x: 0, y: 0, duration: 0.24, ease: "power3.in" }, 1.2);
+      tl.set("#bs-line", { rotation: ANG, xPercent: -50, yPercent: -50 }, 0);
+      tl.fromTo("#bs-line", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2.5)", rotation: ANG, xPercent: -50, yPercent: -50 }, 0.28);
+      tl.fromTo("#bs-line span", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.72);
+      window.__timelines["blade"] = tl;
+    })();
+  </script>
+</template>

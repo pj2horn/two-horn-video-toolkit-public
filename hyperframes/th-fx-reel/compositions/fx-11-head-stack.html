@@ -1,0 +1,38 @@
+<!-- FX 11 · Head stack: word tags drop one at a time and pile up on the subject's head, ride along as they walk, then get flicked off.
+     Reuse: WORDS (text, small text, local drop time); SCENE_START = host data-start. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .hs-t { position: absolute; left: 0; top: 0; }
+    .hs-c { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; background: #f1eee6; border: 3px solid #0b0b0b; border-radius: 10px; padding: 8px 16px; font: 700 40px/1 "Space Mono", monospace; color: #0b0b0b; box-shadow: 0 6px 0 rgba(0,0,0,0.35); }
+    .hs-c small { font-size: 22px; color: #ff4a1c; }
+  </style>
+  <div id="root" data-composition-id="stack" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="hs-wrap" class="clip" data-start="0" data-duration="1.05">
+      <div class="hs-t" id="hs-t0"><div class="hs-c" id="hs-c0">LOWERS<small>v.</small></div></div>
+      <div class="hs-t" id="hs-t1"><div class="hs-c" id="hs-c1">YOUR<small>pron.</small></div></div>
+      <div class="hs-t" id="hs-t2"><div class="hs-c" id="hs-c2">IQ<small>−11 pts</small></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var SCENE_START = 13.35, H = 64, DROP = [0.0, 0.42, 0.64], OFF = 0.84;
+      var tl = gsap.timeline({ paused: true }), F = window.THFX;
+      DROP.forEach(function (d, i) {
+        var tilt = [-4, 3, -2][i];
+        F.follow(tl, "#hs-t" + i, SCENE_START, 0, 1.04, function (tr, t) {
+          var restY = tr.headTop + 46 - i * H, x = tr.headX + [0, 10, -6][i];
+          var p = Math.max(0, Math.min(1, (t - d) / 0.16));
+          var bounce = p < 1 ? (1 - Math.pow(1 - p, 2)) : 1;
+          var y = restY - (1 - bounce) * 520;
+          var o = t < d ? 0 : 1;
+          if (t > OFF) { var q = (t - OFF) / 0.2; x -= q * q * (700 + i * 160); y -= q * (120 + i * 90); }
+          return { x: x, y: y, opacity: o, rotation: t > OFF ? tilt - (t - OFF) * (300 + i * 120) : tilt };
+        });
+        tl.set("#hs-c" + i, { xPercent: -50, yPercent: -100 }, 0);
+        tl.fromTo("#hs-c" + i, { scaleY: 1 }, { scaleY: 0.82, duration: 0.05, yoyo: true, repeat: 1, transformOrigin: "50% 100%", immediateRender: false }, d + 0.16);
+      });
+      window.__timelines["stack"] = tl;
+    })();
+  </script>
+</template>

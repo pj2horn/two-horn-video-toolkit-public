@@ -1,0 +1,26 @@
+<!-- FX 18 · Dolly zoom: the background rushes toward camera while the subject shrinks against it (the Vertigo move), with a word slammed between them.
+     Reuse: ANCHOR (the head in this shot), both videos' data-media-start = host data-start. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0b0b; }
+    .dz-v { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #dz-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 30%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 100%); }
+    #dz-word { position: absolute; left: 0; right: 0; top: 1380px; text-align: center; font: 400 270px/0.84 "Archivo Black", sans-serif; color: #dbff00; letter-spacing: -0.04em; -webkit-text-stroke: 6px #0b0b0b; }
+  </style>
+  <div id="root" data-composition-id="dolly" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+    <video id="dz-bg" class="clip dz-v" src="assets/bg_blur.mp4" data-start="0" data-duration="0.9" data-media-start="21.94" muted playsinline data-layout-allow-occlusion></video>
+    <div id="dz-shadew" class="clip" data-start="0" data-duration="0.9"><div id="dz-shade"></div></div>
+    <video id="dz-cut" class="clip dz-v" src="assets/cutout.webm" data-start="0" data-duration="0.9" data-media-start="21.94" muted playsinline data-layout-allow-occlusion></video>
+    <div id="dz-wordw" class="clip" data-start="0" data-duration="0.9"><div id="dz-word">GO<br>POOP!</div></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true }), ANCHOR = "700px 480px";
+      tl.fromTo("#dz-bg", { scale: 1 }, { scale: 1.5, duration: 0.9, ease: "power2.inOut", transformOrigin: ANCHOR }, 0);
+      tl.fromTo("#dz-cut", { scale: 1.06 }, { scale: 0.86, duration: 0.9, ease: "power2.inOut", transformOrigin: ANCHOR }, 0);
+      tl.fromTo("#dz-word", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2.2)" }, 0.02);
+      tl.to("#dz-word", { scale: 1.25, duration: 0.7, ease: "none" }, 0.18);
+      window.__timelines["dolly"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,56 @@
+<!-- FX 04 · Predict keys: a phone keyboard rises, types the line as it is spoken, and taps the predicted word.
+     Reuse: edit TYPE (text, local start, end) and PICK (word, local time); local time = absolute time - host data-start. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #pk-panel { position: absolute; left: 0; top: 1240px; width: 1080px; height: 680px; background: #111a15; border-top: 2px solid #2b3a31; border-radius: 34px 34px 0 0; padding: 22px 16px 0; font-family: Inter, sans-serif; }
+    #pk-field { display: flex; align-items: center; justify-content: space-between; height: 92px; border-radius: 46px; background: #1d2a23; padding: 0 14px 0 34px; color: #f1eee6; font: 600 42px/1 Inter, sans-serif; }
+    #pk-txt::after { content: ""; display: inline-block; width: 4px; height: 44px; background: #dbff00; margin-left: 3px; vertical-align: -6px; }
+    #pk-send { width: 66px; height: 66px; border-radius: 50%; background: #dbff00; color: #0b0b0b; font: 900 38px/66px Inter, sans-serif; text-align: center; }
+    #pk-sugg { display: flex; margin: 18px 0 10px; height: 74px; }
+    .pk-s { flex: 1; text-align: center; color: #c9cfc7; font: 500 36px/74px Inter, sans-serif; border-right: 2px solid #2b3a31; }
+    .pk-s:last-child { border-right: 0; }
+    #pk-s2 { color: #f1eee6; font-weight: 800; }
+    .pk-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
+    .pk-k { width: 92px; height: 98px; border-radius: 14px; background: #3a4640; color: #f1eee6; font: 500 44px/98px Inter, sans-serif; text-align: center; box-shadow: 0 3px 0 #08100c; }
+    .pk-w { width: 130px; background: #26312b; font-size: 34px; } .pk-w2 { width: 210px; background: #26312b; font-size: 34px; }
+    .pk-space { width: 560px; font-size: 34px; color: #c9cfc7; }
+  </style>
+  <div id="root" data-composition-id="keys" data-width="1080" data-height="1920">
+    <div id="pk-panel" class="clip" data-start="0" data-duration="2">
+      <div id="pk-field"><span id="pk-txt"></span><span id="pk-send">↑</span></div>
+      <div id="pk-sugg"><span class="pk-s" id="pk-s1">the</span><span class="pk-s" id="pk-s2">your</span><span class="pk-s" id="pk-s3">what</span></div>
+      <div class="pk-row"><span class="pk-k" id="pk-q">q</span><span class="pk-k" id="pk-w">w</span><span class="pk-k" id="pk-e">e</span><span class="pk-k" id="pk-r">r</span><span class="pk-k" id="pk-t">t</span><span class="pk-k" id="pk-y">y</span><span class="pk-k" id="pk-u">u</span><span class="pk-k" id="pk-i">i</span><span class="pk-k" id="pk-o">o</span><span class="pk-k" id="pk-p">p</span></div>
+          <div class="pk-row"><span class="pk-k" id="pk-a">a</span><span class="pk-k" id="pk-s">s</span><span class="pk-k" id="pk-d">d</span><span class="pk-k" id="pk-f">f</span><span class="pk-k" id="pk-g">g</span><span class="pk-k" id="pk-h">h</span><span class="pk-k" id="pk-j">j</span><span class="pk-k" id="pk-k">k</span><span class="pk-k" id="pk-l">l</span></div>
+          <div class="pk-row"><span class="pk-k pk-w" id="pk-shift">⇧</span><span class="pk-k" id="pk-z">z</span><span class="pk-k" id="pk-x">x</span><span class="pk-k" id="pk-c">c</span><span class="pk-k" id="pk-v">v</span><span class="pk-k" id="pk-b">b</span><span class="pk-k" id="pk-n">n</span><span class="pk-k" id="pk-m">m</span><span class="pk-k pk-w" id="pk-del">⌫</span></div>
+          <div class="pk-row"><span class="pk-k pk-w">123</span><span class="pk-k pk-space" id="pk-space">space</span><span class="pk-k pk-w2">return</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var TYPE = [["Number ", 0.05, 0.3], ["three ", 0.3, 0.52], ["will ", 0.55, 0.74], ["sh", 0.8, 0.9], [" you", 1.38, 1.56]];
+      var PICK = ["shock", 1.04], SUGG = [[0.32, "three", "the", "this"], [0.56, "will", "is", "was"], [0.76, "be", "make", "never"], [0.9, "shock", "shake", "show"]];
+      tl.fromTo("#pk-panel", { y: 700 }, { y: 0, duration: 0.3, ease: "power3.out" }, 0);
+      var txt = "";
+      TYPE.forEach(function (w) {
+        var n = w[0].length;
+        for (var i = 0; i < n; i++) {
+          var ch = w[0][i], t = w[1] + (w[2] - w[1]) * (i / n);
+          txt += ch;
+          tl.set("#pk-txt", { textContent: txt }, t);
+          var key = ch === " " ? "#pk-space" : "#pk-" + ch.toLowerCase();
+          tl.fromTo(key, { backgroundColor: "#dbff00", color: "#0b0b0b", scale: 1.18 }, { backgroundColor: "#3a4640", color: "#f1eee6", scale: 1, duration: 0.12, immediateRender: false }, t);
+        }
+        if (w[0] === "sh") { txt = txt.slice(0, -2) + PICK[0]; tl.set("#pk-txt", { textContent: txt }, PICK[1]); }
+      });
+      SUGG.forEach(function (s) {
+        tl.set("#pk-s1", { textContent: s[2] }, s[0]); tl.set("#pk-s2", { textContent: s[1] }, s[0]); tl.set("#pk-s3", { textContent: s[3] }, s[0]);
+      });
+      tl.fromTo("#pk-s2", { backgroundColor: "rgba(219,255,0,0)", color: "#f1eee6", scale: 1 }, { backgroundColor: "rgba(219,255,0,1)", color: "#0b0b0b", scale: 1.12, duration: 0.08, immediateRender: false }, PICK[1] - 0.06);
+      tl.to("#pk-s2", { backgroundColor: "rgba(219,255,0,0)", color: "#f1eee6", scale: 1, duration: 0.2 }, PICK[1] + 0.12);
+      tl.to("#pk-panel", { y: 700, duration: 0.26, ease: "power3.in" }, 1.72);
+      window.__timelines["keys"] = tl;
+    })();
+  </script>
+</template>

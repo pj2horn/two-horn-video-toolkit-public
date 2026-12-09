@@ -1,0 +1,38 @@
+<!-- FX 07 · Post wall: a 10x10 wall of tiles fills in behind the subject while a counter climbs (the stat as a waffle chart).
+     Reuse: VALUE (filled tiles) and the labels; cut-out data-media-start = host data-start. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #pw-wall { position: absolute; left: 60px; top: 1060px; width: 520px; height: 520px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; padding: 14px; background: rgba(11,11,11,0.78); border-radius: 18px; }
+    .pw-c { display: block; border-radius: 6px; background: rgba(241,238,230,0.16); border: 2px solid rgba(241,238,230,0.25); }
+    #pw-cut { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #pw-head { position: absolute; left: 60px; top: 1610px; width: 960px; display: flex; justify-content: space-between; align-items: flex-end; color: #f1eee6; font: 700 30px/1 "Space Mono", monospace; }
+    #pw-num { font: 400 150px/0.9 "Archivo Black", sans-serif; color: #ff4a1c; letter-spacing: -0.04em; -webkit-text-stroke: 3px #0b0b0b; }
+    #pw-lab { background: #0b0b0b; padding: 12px 16px; border-radius: 10px; }
+  </style>
+  <div id="root" data-composition-id="wall" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <video id="pw-cut" class="clip" src="assets/cutout.webm" data-start="0" data-duration="1.25" data-media-start="8.3" muted playsinline data-layout-allow-occlusion></video>
+    <div id="pw-wall" class="clip" data-start="0" data-duration="1.25"><i class="pw-c" id="pw-c0"></i><i class="pw-c" id="pw-c1"></i><i class="pw-c" id="pw-c2"></i><i class="pw-c" id="pw-c3"></i><i class="pw-c" id="pw-c4"></i><i class="pw-c" id="pw-c5"></i><i class="pw-c" id="pw-c6"></i><i class="pw-c" id="pw-c7"></i><i class="pw-c" id="pw-c8"></i><i class="pw-c" id="pw-c9"></i><i class="pw-c" id="pw-c10"></i><i class="pw-c" id="pw-c11"></i><i class="pw-c" id="pw-c12"></i><i class="pw-c" id="pw-c13"></i><i class="pw-c" id="pw-c14"></i><i class="pw-c" id="pw-c15"></i><i class="pw-c" id="pw-c16"></i><i class="pw-c" id="pw-c17"></i><i class="pw-c" id="pw-c18"></i><i class="pw-c" id="pw-c19"></i><i class="pw-c" id="pw-c20"></i><i class="pw-c" id="pw-c21"></i><i class="pw-c" id="pw-c22"></i><i class="pw-c" id="pw-c23"></i><i class="pw-c" id="pw-c24"></i><i class="pw-c" id="pw-c25"></i><i class="pw-c" id="pw-c26"></i><i class="pw-c" id="pw-c27"></i><i class="pw-c" id="pw-c28"></i><i class="pw-c" id="pw-c29"></i><i class="pw-c" id="pw-c30"></i><i class="pw-c" id="pw-c31"></i><i class="pw-c" id="pw-c32"></i><i class="pw-c" id="pw-c33"></i><i class="pw-c" id="pw-c34"></i><i class="pw-c" id="pw-c35"></i><i class="pw-c" id="pw-c36"></i><i class="pw-c" id="pw-c37"></i><i class="pw-c" id="pw-c38"></i><i class="pw-c" id="pw-c39"></i><i class="pw-c" id="pw-c40"></i><i class="pw-c" id="pw-c41"></i><i class="pw-c" id="pw-c42"></i><i class="pw-c" id="pw-c43"></i><i class="pw-c" id="pw-c44"></i><i class="pw-c" id="pw-c45"></i><i class="pw-c" id="pw-c46"></i><i class="pw-c" id="pw-c47"></i><i class="pw-c" id="pw-c48"></i><i class="pw-c" id="pw-c49"></i><i class="pw-c" id="pw-c50"></i><i class="pw-c" id="pw-c51"></i><i class="pw-c" id="pw-c52"></i><i class="pw-c" id="pw-c53"></i><i class="pw-c" id="pw-c54"></i><i class="pw-c" id="pw-c55"></i><i class="pw-c" id="pw-c56"></i><i class="pw-c" id="pw-c57"></i><i class="pw-c" id="pw-c58"></i><i class="pw-c" id="pw-c59"></i><i class="pw-c" id="pw-c60"></i><i class="pw-c" id="pw-c61"></i><i class="pw-c" id="pw-c62"></i><i class="pw-c" id="pw-c63"></i><i class="pw-c" id="pw-c64"></i><i class="pw-c" id="pw-c65"></i><i class="pw-c" id="pw-c66"></i><i class="pw-c" id="pw-c67"></i><i class="pw-c" id="pw-c68"></i><i class="pw-c" id="pw-c69"></i><i class="pw-c" id="pw-c70"></i><i class="pw-c" id="pw-c71"></i><i class="pw-c" id="pw-c72"></i><i class="pw-c" id="pw-c73"></i><i class="pw-c" id="pw-c74"></i><i class="pw-c" id="pw-c75"></i><i class="pw-c" id="pw-c76"></i><i class="pw-c" id="pw-c77"></i><i class="pw-c" id="pw-c78"></i><i class="pw-c" id="pw-c79"></i><i class="pw-c" id="pw-c80"></i><i class="pw-c" id="pw-c81"></i><i class="pw-c" id="pw-c82"></i><i class="pw-c" id="pw-c83"></i><i class="pw-c" id="pw-c84"></i><i class="pw-c" id="pw-c85"></i><i class="pw-c" id="pw-c86"></i><i class="pw-c" id="pw-c87"></i><i class="pw-c" id="pw-c88"></i><i class="pw-c" id="pw-c89"></i><i class="pw-c" id="pw-c90"></i><i class="pw-c" id="pw-c91"></i><i class="pw-c" id="pw-c92"></i><i class="pw-c" id="pw-c93"></i><i class="pw-c" id="pw-c94"></i><i class="pw-c" id="pw-c95"></i><i class="pw-c" id="pw-c96"></i><i class="pw-c" id="pw-c97"></i><i class="pw-c" id="pw-c98"></i><i class="pw-c" id="pw-c99"></i></div>
+    <div id="pw-head" class="clip" data-start="0" data-duration="1.25"><span id="pw-lab">BAD DECISIONS<br>MADE WITH A<br>FULL COLON</span><span id="pw-num">0%</span></div>
+  </div>
+  <script>
+    (function () {
+      var VALUE = 73, tl = gsap.timeline({ paused: true }), rnd = window.THFX.rng(7);
+      var order = []; for (var i = 0; i < 100; i++) order.push(i);
+      for (var i = 99; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+      for (var i = 0; i < 100; i++) {
+        var c = "#pw-c" + i, row = Math.floor(i / 10);
+        tl.fromTo(c, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2)" }, 0.02 + row * 0.02 + (i % 10) * 0.006);
+      }
+      for (var k = 0; k < VALUE; k++) {
+        tl.to("#pw-c" + order[k], { backgroundColor: "#ff4a1c", borderColor: "#ff4a1c", duration: 0.05 }, 0.25 + k * 0.009);
+      }
+      var n = { v: 0 };
+      tl.fromTo(n, { v: 0 }, { v: VALUE, duration: 0.66, ease: "power1.out", onUpdate: function () { document.getElementById("pw-num").textContent = Math.round(n.v) + "%"; } }, 0.25);
+      tl.fromTo("#pw-head", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 0.08);
+      tl.to("#pw-wall .pw-c", { scale: 0, opacity: 0, duration: 0.14, stagger: { each: 0.0012, from: "center" }, ease: "power2.in" }, 1.0);
+      tl.to("#pw-head", { y: 60, opacity: 0, duration: 0.16, ease: "power2.in" }, 1.06);
+      window.__timelines["wall"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,7 @@
+assets/*.mp4
+assets/*.webm
+assets/*.mp3
+renders/
+snaps*/
+.hyperframes/
+node_modules/

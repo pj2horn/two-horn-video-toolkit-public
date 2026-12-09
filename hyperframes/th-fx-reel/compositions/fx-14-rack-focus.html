@@ -1,0 +1,27 @@
+<!-- FX 14 · Rack focus: foreground type starts sharp over a defocused shot, then focus pulls to the subject and the type goes soft.
+     Reuse: the defocused plate is a pre-blurred copy of the footage (scripts/prep-assets.sh); its data-media-start = host data-start. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #rf-bw { position: absolute; inset: 0; }
+    #rf-blur { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #rf-tw { position: absolute; left: 0; right: 0; top: 1060px; text-align: center; }
+    #rf-txt { display: inline-block; font: 700 230px/0.86 Oswald, sans-serif; color: #f1eee6; text-transform: uppercase; letter-spacing: -0.01em; text-shadow: 0 10px 40px rgba(0,0,0,0.45); }
+    #rf-txt span { color: #dbff00; }
+  </style>
+  <div id="root" data-composition-id="rack" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="rf-bw"><video id="rf-blur" class="clip" src="assets/bg_blur.mp4" data-start="0" data-duration="1.14" data-media-start="17.1" muted playsinline data-layout-allow-occlusion></video></div>
+    <div id="rf-tw" class="clip" data-start="0" data-duration="1.14"><div id="rf-txt">Average<br><span>adult</span></div></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#rf-bw", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0);
+      tl.fromTo("#rf-txt", { scale: 1.3, opacity: 0, filter: "blur(0px)" }, { scale: 1.12, opacity: 1, duration: 0.16, ease: "power3.out" }, 0);
+      tl.to("#rf-bw", { opacity: 0, duration: 0.3, ease: "power2.inOut" }, 0.5);
+      tl.to("#rf-txt", { filter: "blur(18px)", opacity: 0.55, scale: 1.24, duration: 0.3, ease: "power2.inOut" }, 0.5);
+      tl.to("#rf-txt", { opacity: 0, duration: 0.14 }, 0.98);
+      window.__timelines["rack"] = tl;
+    })();
+  </script>
+</template>

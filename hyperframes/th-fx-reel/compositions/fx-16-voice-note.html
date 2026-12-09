@@ -1,0 +1,38 @@
+<!-- FX 16 · Voice note: a voice-message bubble pops in, plays (waveform fills, timer runs), then shows Delivered.
+     Reuse: DUR (seconds shown) and the labels. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; }
+    #vn-w { position: absolute; left: 70px; top: 360px; width: 940px; }
+    #vn-bub { display: flex; align-items: center; gap: 22px; background: #f1eee6; border-radius: 60px; padding: 18px 26px 18px 18px; box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+    #vn-play { width: 92px; height: 92px; border-radius: 50%; background: #0b0b0b; flex: none; display: flex; align-items: center; justify-content: center; }
+    #vn-wave { flex: 1; display: flex; align-items: center; gap: 7px; height: 92px; }
+    .vn-b { display: block; width: 10px; border-radius: 5px; background: #b9b5a8; }
+    #vn-time { font: 700 34px/1 "Space Mono", monospace; color: #0b0b0b; flex: none; }
+    #vn-meta { display: flex; justify-content: flex-end; gap: 14px; margin-top: 14px; }
+    .vn-chip { background: #0b0b0b; color: #f1eee6; font: 700 28px/1 Inter, sans-serif; padding: 12px 20px; border-radius: 999px; }
+    #vn-del { background: #dbff00; color: #0b0b0b; }
+  </style>
+  <div id="root" data-composition-id="voice" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="vn-w" class="clip" data-start="0" data-duration="0.92">
+      <div id="vn-bub"><span id="vn-play"><svg width="44" height="44" viewBox="0 0 24 24"><path id="vn-tri" d="M7 4l13 8-13 8z" fill="#dbff00"/></svg></span><span id="vn-wave"><i class="vn-b" id="vn-b0" style="height:14px"></i><i class="vn-b" id="vn-b1" style="height:45px"></i><i class="vn-b" id="vn-b2" style="height:58px"></i><i class="vn-b" id="vn-b3" style="height:63px"></i><i class="vn-b" id="vn-b4" style="height:50px"></i><i class="vn-b" id="vn-b5" style="height:40px"></i><i class="vn-b" id="vn-b6" style="height:20px"></i><i class="vn-b" id="vn-b7" style="height:36px"></i><i class="vn-b" id="vn-b8" style="height:51px"></i><i class="vn-b" id="vn-b9" style="height:51px"></i><i class="vn-b" id="vn-b10" style="height:43px"></i><i class="vn-b" id="vn-b11" style="height:23px"></i><i class="vn-b" id="vn-b12" style="height:24px"></i><i class="vn-b" id="vn-b13" style="height:45px"></i><i class="vn-b" id="vn-b14" style="height:54px"></i><i class="vn-b" id="vn-b15" style="height:61px"></i><i class="vn-b" id="vn-b16" style="height:35px"></i><i class="vn-b" id="vn-b17" style="height:16px"></i><i class="vn-b" id="vn-b18" style="height:30px"></i><i class="vn-b" id="vn-b19" style="height:57px"></i><i class="vn-b" id="vn-b20" style="height:58px"></i><i class="vn-b" id="vn-b21" style="height:63px"></i><i class="vn-b" id="vn-b22" style="height:41px"></i><i class="vn-b" id="vn-b23" style="height:17px"></i><i class="vn-b" id="vn-b24" style="height:33px"></i><i class="vn-b" id="vn-b25" style="height:68px"></i><i class="vn-b" id="vn-b26" style="height:72px"></i><i class="vn-b" id="vn-b27" style="height:47px"></i><i class="vn-b" id="vn-b28" style="height:30px"></i><i class="vn-b" id="vn-b29" style="height:23px"></i><i class="vn-b" id="vn-b30" style="height:61px"></i><i class="vn-b" id="vn-b31" style="height:75px"></i><i class="vn-b" id="vn-b32" style="height:72px"></i><i class="vn-b" id="vn-b33" style="height:57px"></i></span><span id="vn-time">0:00</span></div>
+      <div id="vn-meta"><span class="vn-chip">Voice note · bowling ball</span><span class="vn-chip" id="vn-del">Delivered ✓</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true }), DUR = 4;
+      tl.fromTo("#vn-bub", { y: -200, scale: 0.8, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.18, ease: "back.out(1.8)" }, 0);
+      tl.fromTo("#vn-play", { scale: 1 }, { scale: 0.86, duration: 0.05, yoyo: true, repeat: 1, immediateRender: false }, 0.12);
+      for (var i = 0; i < 34; i++) {
+        var t = 0.16 + 0.5 * (i / 34);
+        tl.to("#vn-b" + i, { backgroundColor: "#0b0b0b", duration: 0.03 }, t);
+        tl.fromTo("#vn-b" + i, { scaleY: 1 }, { scaleY: 1.5, duration: 0.05, yoyo: true, repeat: 1, immediateRender: false }, t);
+      }
+      for (var s = 0; s <= DUR; s++) tl.set("#vn-time", { textContent: "0:0" + s }, 0.16 + 0.5 * (s / DUR));
+      tl.fromTo(".vn-chip", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.12, stagger: 0.25 }, 0.2);
+      tl.to("#vn-bub, .vn-chip", { y: -160, opacity: 0, duration: 0.12, ease: "power2.in" }, 0.79);
+      window.__timelines["voice"] = tl;
+    })();
+  </script>
+</template>

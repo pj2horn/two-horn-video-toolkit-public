@@ -1,0 +1,142 @@
+[
+ {
+  "id": "cursor",
+  "file": "fx-01-live-cursor",
+  "label": "Live cursor",
+  "start": 0.0,
+  "duration": 1.4
+ },
+ {
+  "id": "clones",
+  "file": "fx-02-clone-row",
+  "label": "Clone row",
+  "start": 1.4,
+  "duration": 1.0
+ },
+ {
+  "id": "dial",
+  "file": "fx-03-day-dial",
+  "label": "Day dial",
+  "start": 2.4,
+  "duration": 1.55
+ },
+ {
+  "id": "keys",
+  "file": "fx-04-predict-keys",
+  "label": "Predict keys",
+  "start": 3.95,
+  "duration": 2.0
+ },
+ {
+  "id": "orbit",
+  "file": "fx-05-orbit-ring",
+  "label": "Orbit ring",
+  "start": 5.95,
+  "duration": 1.25
+ },
+ {
+  "id": "code",
+  "file": "fx-06-code-body",
+  "label": "Code body",
+  "start": 7.2,
+  "duration": 1.1
+ },
+ {
+  "id": "wall",
+  "file": "fx-07-post-wall",
+  "label": "Post wall",
+  "start": 8.3,
+  "duration": 1.25
+ },
+ {
+  "id": "dive",
+  "file": "fx-08-letter-dive",
+  "label": "Letter dive",
+  "start": 9.55,
+  "duration": 1.4
+ },
+ {
+  "id": "comment",
+  "file": "fx-09-comment-drop",
+  "label": "Comment drop",
+  "start": 10.95,
+  "duration": 1.35
+ },
+ {
+  "id": "explode",
+  "file": "fx-10-layer-explode",
+  "label": "Layer explode",
+  "start": 12.3,
+  "duration": 1.05
+ },
+ {
+  "id": "stack",
+  "file": "fx-11-head-stack",
+  "label": "Head stack",
+  "start": 13.35,
+  "duration": 1.05
+ },
+ {
+  "id": "blade",
+  "file": "fx-12-blade-slice",
+  "label": "Blade slice",
+  "start": 14.43,
+  "duration": 1.52
+ },
+ {
+  "id": "sketch",
+  "file": "fx-13-sketch-words",
+  "label": "Sketch words",
+  "start": 15.96,
+  "duration": 1.14
+ },
+ {
+  "id": "rack",
+  "file": "fx-14-rack-focus",
+  "label": "Rack focus",
+  "start": 17.1,
+  "duration": 1.14
+ },
+ {
+  "id": "note",
+  "file": "fx-15-banknote",
+  "label": "Banknote",
+  "start": 18.24,
+  "duration": 1.04
+ },
+ {
+  "id": "voice",
+  "file": "fx-16-voice-note",
+  "label": "Voice note",
+  "start": 19.28,
+  "duration": 0.92
+ },
+ {
+  "id": "impact",
+  "file": "fx-17-impact-frame",
+  "label": "Impact frame",
+  "start": 20.2,
+  "duration": 1.74
+ },
+ {
+  "id": "dolly",
+  "file": "fx-18-dolly-zoom",
+  "label": "Dolly zoom",
+  "start": 21.94,
+  "duration": 0.9
+ },
+ {
+  "id": "press",
+  "file": "fx-19-press-front",
+  "label": "Press front + paper tear",
+  "start": 22.84,
+  "duration": 1.56
+ },
+ {
+  "id": "blow",
+  "file": "fx-21-blow-away",
+  "label": "Blow away",
+  "start": 24.4,
+  "duration": 2.1
+ }
+]

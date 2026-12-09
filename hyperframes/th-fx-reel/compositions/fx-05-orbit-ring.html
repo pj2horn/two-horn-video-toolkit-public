@@ -1,0 +1,47 @@
+<!-- FX 05 · Orbit ring: a ring of type circles the head; the far half passes behind the cut-out, the near half in front.
+     Reuse: RING text; SCENE_START = host data-start; cut-out data-media-start = host data-start. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .or-l { position: absolute; left: 0; top: 0; width: 80px; margin-left: -40px; margin-top: -40px; text-align: center; font: 400 70px/80px "Archivo Black", sans-serif; color: #dbff00; -webkit-text-stroke: 2px #0b0b0b; }
+    #or-cut { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .or-layer { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="orbit" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="or-back" class="or-layer clip" data-start="0" data-duration="1.25"></div>
+    <video id="or-cut" class="clip" src="assets/cutout.webm" data-start="0" data-duration="1.25" data-media-start="5.95" muted playsinline data-layout-allow-occlusion></video>
+    <div id="or-front" class="or-layer clip" data-start="0" data-duration="1.25"></div>
+  </div>
+  <script>
+    (function () {
+      var SCENE_START = 5.95, RING = "THE BOWEL REPORT ✦ VOL.01 ✦ ";
+      var tl = gsap.timeline({ paused: true }), F = window.THFX, N = RING.length;
+      ["back", "front"].forEach(function (side) {
+        var host = document.getElementById("or-" + side);
+        for (var i = 0; i < N; i++) {
+          var s = document.createElement("span");
+          s.className = "or-l"; s.id = "or-" + side + "-" + i; s.textContent = RING[i];
+          host.appendChild(s);
+        }
+      });
+      for (var i = 0; i < N; i++) {
+        (function (i) {
+          ["back", "front"].forEach(function (side) {
+            F.follow(tl, "#or-" + side + "-" + i, SCENE_START, 0, 1.24, function (tr, t) {
+              var grow = Math.min(1, t / 0.3), shrink = Math.max(0, Math.min(1, (1.24 - t) / 0.22));
+              var k = (1 - Math.pow(1 - grow, 3)) * shrink;
+              var a = t * 2.2 - (i / N) * Math.PI * 2;
+              var cx = tr.headX, cy = tr.headTop + 0.95 * tr.headW;
+              var rx = tr.headW * (0.75 + 0.45 * k), ry = tr.headW * 0.24;
+              var s = Math.sin(a), front = s > 0;
+              var x = cx + rx * Math.cos(a), y = cy + ry * s - 0.12 * rx * Math.cos(a);
+              var vis = (side === "front") === front ? 1 : 0;
+              return { x: x, y: y, scale: (0.72 + 0.32 * (s + 1) / 2) * (0.4 + 0.6 * k), opacity: vis * k, rotation: -7 };
+            });
+          });
+        })(i);
+      }
+      window.__timelines["orbit"] = tl;
+    })();
+  </script>
+</template>

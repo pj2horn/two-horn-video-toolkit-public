@@ -1,0 +1,28 @@
+<!-- FX 02 · Clone row: copies of the cut-out subject slide out to both sides behind them, each a few frames late, then fold back in.
+     Reuse: every <video> data-media-start = host data-start (minus the echo delay on the clones). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cr-v { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .cr-w { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="clones" data-width="1080" data-height="1920">
+    <div class="cr-w" id="cr-w4"><video id="cr-c4" class="clip cr-v" src="assets/cutout.webm" data-start="0" data-duration="1" data-media-start="1.14" muted playsinline data-layout-allow-occlusion></video></div>
+    <div class="cr-w" id="cr-w3"><video id="cr-c3" class="clip cr-v" src="assets/cutout.webm" data-start="0" data-duration="1" data-media-start="1.16" muted playsinline data-layout-allow-occlusion></video></div>
+    <div class="cr-w" id="cr-w2"><video id="cr-c2" class="clip cr-v" src="assets/cutout.webm" data-start="0" data-duration="1" data-media-start="1.26" muted playsinline data-layout-allow-occlusion></video></div>
+    <div class="cr-w" id="cr-w1"><video id="cr-c1" class="clip cr-v" src="assets/cutout.webm" data-start="0" data-duration="1" data-media-start="1.28" muted playsinline data-layout-allow-occlusion></video></div>
+    <video id="cr-main" class="clip cr-v" src="assets/cutout.webm" data-start="0" data-duration="1" data-media-start="1.4" muted playsinline data-layout-allow-occlusion></video>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var C = [["#cr-w1", -250, 0.86], ["#cr-w2", 250, 0.86], ["#cr-w3", -470, 0.72], ["#cr-w4", 470, 0.72]];
+      C.forEach(function (c, i) {
+        var o = { transformOrigin: "50% 90%" };
+        tl.fromTo(c[0], { x: 0, scale: 1, opacity: 0 }, { x: c[1], scale: c[2], opacity: 1 - (i > 1 ? 0.25 : 0.1), duration: 0.32, ease: "back.out(1.4)", transformOrigin: "50% 90%" }, 0.03 + (i > 1 ? 0.07 : 0));
+        tl.to(c[0], { x: 0, scale: 1, opacity: 0, duration: 0.2, ease: "power3.in", transformOrigin: "50% 90%" }, 0.76 + (i > 1 ? 0 : 0.03));
+      });
+      window.__timelines["clones"] = tl;
+    })();
+  </script>
+</template>

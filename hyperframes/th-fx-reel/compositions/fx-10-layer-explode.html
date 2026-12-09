@@ -1,0 +1,49 @@
+<!-- FX 10 · Layer explode: the frame swings into 3D and separates into its real layers (footage, matte, type, UI), then snaps back flat.
+     Reuse: both videos' data-media-start = host data-start; edit the type and UI planes. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #le-bg { position: absolute; inset: 0; background: #0b0b0b; background-image: linear-gradient(rgba(219,255,0,0.07) 2px, transparent 2px), linear-gradient(90deg, rgba(219,255,0,0.07) 2px, transparent 2px); background-size: 90px 90px; }
+    #le-stage { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 50% 45%; }
+    #le-rig { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-style: preserve-3d; }
+    .le-p { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-style: preserve-3d; }
+    .le-v { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .le-frame { position: absolute; inset: 0; border: 4px solid rgba(241,238,230,0); }
+    .le-tag { position: absolute; left: 16px; top: -64px; font: 700 34px/1 "Space Mono", monospace; color: #dbff00; opacity: 0; }
+    #le-type { position: absolute; left: 0; right: 0; top: 1180px; text-align: center; font: 400 170px/0.9 "Archivo Black", sans-serif; color: #dbff00; letter-spacing: -0.03em; -webkit-text-stroke: 4px #0b0b0b; }
+    #le-ui { position: absolute; left: 640px; top: 420px; width: 380px; padding: 22px; border-radius: 22px; background: rgba(11,11,11,0.85); border: 2px solid #dbff00; color: #f1eee6; font: 700 26px/1.6 "Space Mono", monospace; }
+  </style>
+  <div id="root" data-composition-id="explode" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="le-bg" class="clip" data-start="0" data-duration="1.05"></div>
+    <div id="le-stage">
+      <div id="le-rig">
+        <div class="le-p" id="le-p1"><video id="le-foot" class="clip le-v" src="assets/footage.mp4" data-start="0" data-duration="1.05" data-media-start="12.3" muted playsinline></video><i class="le-frame"></i><span class="le-tag">01 FOOTAGE</span></div>
+        <div class="le-p" id="le-p2"><video id="le-cut" class="clip le-v" src="assets/cutout.webm" data-start="0" data-duration="1.05" data-media-start="12.3" muted playsinline data-layout-allow-occlusion></video><i class="le-frame"></i><span class="le-tag">02 MATTE</span></div>
+        <div class="le-p" id="le-p3"><div id="le-type" class="clip" data-start="0" data-duration="1.05">HOLDING<br>IT?</div><i class="le-frame"></i><span class="le-tag">03 TYPE</span></div>
+        <div class="le-p" id="le-p4"><div id="le-ui" class="clip" data-start="0" data-duration="1.05">STAT 02 / 03<br>HOLD: 60 MIN<br>IQ: −11</div><i class="le-frame"></i><span class="le-tag">04 UI</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var Z = [["#le-p1", -520], ["#le-p2", -120], ["#le-p3", 260], ["#le-p4", 600]];
+      tl.fromTo("#le-rig", { rotationY: 0, rotationX: 0, scale: 1 }, { rotationY: -38, rotationX: 10, scale: 0.6, duration: 0.34, ease: "power3.inOut", transformOrigin: "50% 50%" }, 0);
+      tl.to("#le-rig", { rotationY: -30, rotationX: 6, duration: 0.36, ease: "none" }, 0.34);
+      tl.to("#le-rig", { rotationY: 0, rotationX: 0, scale: 1, duration: 0.3, ease: "power3.inOut" }, 0.72);
+      Z.forEach(function (z, i) {
+        tl.fromTo(z[0], { z: 0 }, { z: z[1], duration: 0.34, ease: "power3.out" }, 0.04 + i * 0.03);
+        tl.to(z[0], { z: 0, duration: 0.28, ease: "power3.in" }, 0.72);
+      });
+      tl.fromTo(".le-frame", { borderColor: "rgba(241,238,230,0)" }, { borderColor: "rgba(241,238,230,0.6)", duration: 0.2 }, 0.12);
+      tl.to(".le-frame", { borderColor: "rgba(241,238,230,0)", duration: 0.15 }, 0.82);
+      tl.fromTo(".le-tag", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.04 }, 0.24);
+      tl.to(".le-tag", { opacity: 0, duration: 0.1 }, 0.74);
+      tl.fromTo("#le-type", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)" }, 0.08);
+      tl.to("#le-type", { opacity: 0, duration: 0.1 }, 0.92);
+      tl.fromTo("#le-ui", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.12);
+      tl.to("#le-ui", { opacity: 0, duration: 0.1 }, 0.92);
+      window.__timelines["explode"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #hud-title { position: absolute; left: 0; right: 0; top: 1180px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .hud-chip { background: var(--bone, #f1eee6); color: #0b0b0b; font: 900 54px/1 Inter, sans-serif; letter-spacing: -0.02em; padding: 14px 24px 16px; border-radius: 14px; }
+    .hud-chip b { color: #0b0b0b; background: var(--lime, #dbff00); padding: 0 10px; border-radius: 8px; }
+    #hud-pill { position: absolute; left: 60px; top: 96px; display: flex; align-items: center; gap: 14px; background: rgba(11,11,11,0.82); border: 2px solid rgba(219,255,0,0.55); border-radius: 999px; padding: 12px 26px 12px 14px; }
+    #hud-num { font: 700 30px/1 "Space Mono", monospace; color: #0b0b0b; background: #dbff00; border-radius: 999px; padding: 8px 14px; }
+    #hud-name { font: 700 32px/1 "Space Mono", monospace; color: #f1eee6; text-transform: uppercase; letter-spacing: 0.02em; }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="hud-title" class="clip" data-start="0" data-duration="2.3">
+      <div class="hud-chip" id="hud-t1">21 video effects in 25 seconds</div>
+      <div class="hud-chip" id="hud-t2">built by <b>Claude</b></div>
+    </div>
+    <div id="hud-pill" class="clip" data-start="0" data-duration="24.4">
+      <span id="hud-num">01/21</span><span id="hud-name">Live cursor</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var SEQ = [[0.0, 1, "Live cursor"], [1.4, 2, "Clone row"], [2.4, 3, "Day dial"], [3.95, 4, "Predict keys"], [5.95, 5, "Orbit ring"], [7.2, 6, "Code body"], [8.3, 7, "Post wall"], [9.55, 8, "Letter dive"], [10.95, 9, "Comment drop"], [12.3, 10, "Layer explode"], [13.35, 11, "Head stack"], [14.43, 12, "Blade slice"], [15.96, 13, "Sketch words"], [17.1, 14, "Rack focus"], [18.24, 15, "Banknote"], [19.28, 16, "Voice note"], [20.2, 17, "Impact frame"], [21.94, 18, "Dolly zoom"], [22.84, 19, "Press front"], [23.9, 20, "Paper tear"], [24.4, 21, "Blow away"]];
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hud-t1", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 0.05);
+      tl.fromTo("#hud-t2", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 0.12);
+      tl.to(["#hud-t1", "#hud-t2"], { y: -30, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.04 }, 2.0);
+      tl.fromTo("#hud-pill", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.1);
+      SEQ.forEach(function (s) {
+        var t = s[0], num = (s[1] < 10 ? "0" : "") + s[1] + "/21";
+        tl.set("#hud-num", { textContent: num }, t);
+        tl.set("#hud-name", { textContent: s[2] }, t);
+        if (t > 0) tl.fromTo(["#hud-num", "#hud-name"], { y: -14, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.16, ease: "power2.out" }, t);
+      });
+      tl.to("#hud-pill", { x: -60, opacity: 0, duration: 0.2, ease: "power2.in" }, 24.15);
+      window.__timelines["hud"] = tl;
+    })();
+  </script>
+</template>
